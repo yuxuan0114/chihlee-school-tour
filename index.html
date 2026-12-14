@@ -201,8 +201,9 @@ function ui(on){if(!on)tipOn();padShow(on||MOB)}if(MOB){padShow(true);['load','r
 let last=null,sel=false;
 function setMode(){$('#mAir').classList.toggle('on',!walk);$('#mWalk').classList.toggle('on',walk)}
 function startWalk(x,z,y){wx=x;wz=z;yaw=y;pit=-.05;walk=true;idle=false;mk.visible=false;ui(true);setMode();tipOn()}
-function enterWalk(){if(walk)return;const f=nearFree(tgt.x,tgt.z);startWalk(f[0],f[1],th+Math.PI)}
-function goHuman(){if(walk)return;focusId=null;$('#card').style.display='none';if(last)return startWalk(last[0],last[1],last[2]);if(sel){const f=nearFree(goal.x+8/KS*Math.sin(th),goal.z+8/KS*Math.cos(th));return startWalk(f[0],f[1],th+Math.PI)}{startWalk(16,55,Math.PI);pit=.08}}
+function gateStart(){startWalk(16,55,Math.PI);pit=.08}
+function enterWalk(){if(walk)return;focusId=null;$('#card').style.display='none';gateStart()}
+function goHuman(){if(walk)return;focusId=null;$('#card').style.display='none';gateStart()}
 function exitWalk(){if(!walk)return;last=[wx,wz,yaw];walk=false;tgt.set(wx,0,wz);goal.copy(tgt);th=yaw+Math.PI;ph=1.1;dist=26;ui(false);setMode()}
 function goAir(){if(walk){last=[wx,wz,yaw];walk=false;tgt.set(wx,0,wz);ui(false)}goal.set(1.5,0,-3.3);th=.35;ph=.95;dist=105;mk.visible=false;setMode()}
 function step(m){const dx=Math.sin(yaw)*m/KS,dz=Math.cos(yaw)*m/KS;if(!blocked(wx+dx,wz))wx+=dx;if(!blocked(wx,wz+dz))wz+=dz}
