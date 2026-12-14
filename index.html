@@ -197,7 +197,7 @@ function blocked(x,z){if(Math.hypot(x-1.5,z+3.3)>63)return true;
  return OB.some(o=>Math.hypot(x-o[0],z-o[1])<o[2]+.5)||ORC.some(r=>Math.abs(x-r[0])<r[2]+.6&&Math.abs(z-r[1])<r[3]+.6)}
 function nearFree(x,z){if(!blocked(x,z))return[x,z];for(let r=1;r<40;r++)for(let a=0;a<16;a++){const X=x+r*Math.cos(a*Math.PI/8),Z=z+r*Math.sin(a*Math.PI/8);if(!blocked(X,Z))return[X,Z]}return[16,30]}
 const TIP=$('#tip'),MOB=matchMedia('(pointer:coarse)').matches;function tipOn(){if(!MOB)TIP.style.display='block'}function tipOff(){if(MOB)TIP.style.display='none'}
-function ui(on){if(!on)tipOn();$('#pad').style.display=on?'grid':'none'}
+function ui(on){if(!on)tipOn();$('#pad').style.display=(on||MOB)?'grid':'none'}if(MOB)$('#pad').style.display='grid';
 let last=null,sel=false;
 function setMode(){$('#mAir').classList.toggle('on',!walk);$('#mWalk').classList.toggle('on',walk)}
 function startWalk(x,z,y){wx=x;wz=z;yaw=y;pit=-.05;walk=true;idle=false;mk.visible=false;ui(true);setMode();tipOn()}
@@ -211,7 +211,7 @@ function upd(dt){
  if(walk){const fw=(keys.w||keys.ArrowUp||pad.f?1:0)-(keys.s||keys.ArrowDown||pad.b?1:0),sd=(keys.d||keys.ArrowRight||pad.r?1:0)-(keys.a||keys.ArrowLeft||pad.l?1:0);
   if(fw||sd){tipOff();const sp=(keys.Shift?9:sprint?9.5:5)*dt/KS,fx=Math.sin(yaw),fz=Math.cos(yaw);let dx=fx*fw-fz*sd,dz=fz*fw+fx*sd;const L=Math.hypot(dx,dz)||1;dx=dx/L*sp;dz=dz/L*sp;if(!blocked(wx+dx,wz))wx+=dx;if(!blocked(wx,wz+dz))wz+=dz;bob+=dt*(sprint?14:9)}
   const tf=(sprint&&(fw||sd))?62:50;if(Math.abs(cam.fov-tf)>.1){cam.fov+=(tf-cam.fov)*.18;cam.updateProjectionMatrix()}const y=1.7+Math.sin(bob)*.05;cam.position.set(wx*KS,y,wz*KS);cam.lookAt(wx*KS+Math.sin(yaw)*Math.cos(pit),y+Math.sin(pit),wz*KS+Math.cos(yaw)*Math.cos(pit))}
- else{if(cam.fov!==50){cam.fov=50;cam.updateProjectionMatrix()}const pf=(keys.w||keys.ArrowUp?1:0)-(keys.s||keys.ArrowDown?1:0),ps=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0);if(pf||ps){const sp=dist*.6*dt/KS,fx=-Math.sin(th),fz=-Math.cos(th);goal.x=Math.max(-65,Math.min(70,goal.x+(fx*pf-fz*ps)*sp));goal.z=Math.max(-65,Math.min(60,goal.z+(fz*pf+fx*ps)*sp));idle=false;mk.visible=false}tgt.lerp(goal,.12);const k=Math.max(0,Math.min(1,(34-dist)/22)),pe=ph+(1.42-ph)*k;cam.position.set(tgt.x*KS+dist*Math.sin(pe)*Math.sin(th),tgt.y*KS+dist*Math.cos(pe),tgt.z*KS+dist*Math.sin(pe)*Math.cos(th));cam.lookAt(tgt.x*KS,tgt.y*KS,tgt.z*KS)}}
+ else{if(cam.fov!==50){cam.fov=50;cam.updateProjectionMatrix()}const pf=(keys.w||keys.ArrowUp||pad.f?1:0)-(keys.s||keys.ArrowDown||pad.b?1:0),ps=(keys.d||keys.ArrowRight||pad.r?1:0)-(keys.a||keys.ArrowLeft||pad.l?1:0);if(pf||ps){tipOff();const sp=dist*.6*dt/KS,fx=-Math.sin(th),fz=-Math.cos(th);goal.x=Math.max(-65,Math.min(70,goal.x+(fx*pf-fz*ps)*sp));goal.z=Math.max(-65,Math.min(60,goal.z+(fz*pf+fx*ps)*sp));idle=false;mk.visible=false}tgt.lerp(goal,.12);const k=Math.max(0,Math.min(1,(34-dist)/22)),pe=ph+(1.42-ph)*k;cam.position.set(tgt.x*KS+dist*Math.sin(pe)*Math.sin(th),tgt.y*KS+dist*Math.cos(pe),tgt.z*KS+dist*Math.sin(pe)*Math.cos(th));cam.lookAt(tgt.x*KS,tgt.y*KS,tgt.z*KS)}}
 function size(){const a=$('#app');R.setSize(a.clientWidth,a.clientHeight);R.setPixelRatio(Math.min(window.devicePixelRatio||1,PR));cam.aspect=a.clientWidth/a.clientHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 const cv=R.domElement;let down=null,moved=0;
