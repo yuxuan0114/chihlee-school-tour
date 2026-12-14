@@ -208,7 +208,9 @@ function exitWalk(){if(!walk)return;last=[wx,wz,yaw];walk=false;tgt.set(wx,0,wz)
 function goAir(){if(walk){last=[wx,wz,yaw];walk=false;tgt.set(wx,0,wz);ui(false)}goal.set(1.5,0,-3.3);th=.35;ph=.95;dist=105;mk.visible=false;setMode()}
 function step(m){const dx=Math.sin(yaw)*m/KS,dz=Math.cos(yaw)*m/KS;if(!blocked(wx+dx,wz))wx+=dx;if(!blocked(wx,wz+dz))wz+=dz}
 function zoom(f){if(MOB)tipOff();if(walk){if(f>1)exitWalk();else step(2.5);return}dist=Math.max(10,Math.min(230,dist*f));if(dist<=WALK_IN)enterWalk()}
+let wasWalk=false;
 function upd(dt){
+ if(walk&&!wasWalk){wx=16;wz=55;yaw=Math.PI;pit=.08;pad.f=pad.b=pad.l=pad.r=0;sprint=false}wasWalk=walk;
  if(walk){const fw=(keys.w||keys.ArrowUp||pad.f?1:0)-(keys.s||keys.ArrowDown||pad.b?1:0),sd=(keys.d||keys.ArrowRight||pad.r?1:0)-(keys.a||keys.ArrowLeft||pad.l?1:0);
   if(fw||sd){tipOff();const sp=(keys.Shift?9:sprint?9.5:5)*dt/KS,fx=Math.sin(yaw),fz=Math.cos(yaw);let dx=fx*fw-fz*sd,dz=fz*fw+fx*sd;const L=Math.hypot(dx,dz)||1;dx=dx/L*sp;dz=dz/L*sp;if(!blocked(wx+dx,wz))wx+=dx;if(!blocked(wx,wz+dz))wz+=dz;bob+=dt*(sprint?14:9)}
   const tf=(sprint&&(fw||sd))?62:50;if(Math.abs(cam.fov-tf)>.1){cam.fov+=(tf-cam.fov)*.18;cam.updateProjectionMatrix()}const y=1.7+Math.sin(bob)*.05;cam.position.set(wx*KS,y,wz*KS);cam.lookAt(wx*KS+Math.sin(yaw)*Math.cos(pit),y+Math.sin(pit),wz*KS+Math.cos(yaw)*Math.cos(pit))}
