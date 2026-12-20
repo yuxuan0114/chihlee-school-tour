@@ -261,7 +261,7 @@ function select(id,pt,still){const b=getB(id);if(!b)return;if(id!==focusId)$('#c
  const px=pt?pt.x:b.x,pz=pt?pt.z:b.z;sel=true;if(walk)exitWalk();goal.set(px,0,pz);mk.position.set(px,.15,pz);mk.visible=true;mk.userData.s=Math.max(.6,(b.r||b.sz||Math.max(b.w||4,b.d||4)/2)/2.5);dist=Math.min(dist,56)}
 function toast(t,ms){toastTxt=t;toastUntil=performance.now()+(ms||3500)}
 const modalOpen=()=>$('#md').style.display==='flex';
-function openModal(h){for(const k in keys)keys[k]=0;for(const k in pad)pad[k]=0;$('#mc').innerHTML=h;$('#md').style.display='flex';$('#mb').scrollTop=0}
+function openModal(h){$('#mx').style.display='';for(const k in keys)keys[k]=0;for(const k in pad)pad[k]=0;$('#mc').innerHTML=h;$('#md').style.display='flex';$('#mb').scrollTop=0}
 function closeModal(){$('#md').style.display='none'}
 $('#mx').onclick=closeModal;$('#md').onclick=e=>{if(e.target.id==='md')closeModal()};
 function press(kind){if(modalOpen())return;if(!focusId){toast('附近沒有可查看的景物。請走近景物，或直接點選景物旁的「！」「？」圖示。');return}
@@ -273,7 +273,7 @@ function autoFocus(){if(!walk||performance.now()<lockUntil)return;const f=findNe
 function hintUpd(){let t='';if(performance.now()<toastUntil)t=toastTxt;else if(focusId&&!modalOpen()){const b=getB(focusId),p=[];if(PHOTOS[focusId]||b.info)p.push('「！」查看'+(PHOTOS[focusId]?'圖片':'介紹'));if(PUZZLES[focusId])p.push('「？」'+(found[focusId]?'重看謎題':'解謎'));t=(walk?'':'已選取 ')+b.n+(p.length?'：按'+p.join('、按'):'')}
  if(t!==hintTxt){hintTxt=t;const h=$('#hint');h.textContent=t;h.style.display=t?'block':'none'}}
 function openPortal(){openModal('<div style="font-size:20px;font-weight:800;text-align:center;margin:6px 44px">前往找可愛吉祥物</div><div style="font-size:20px;font-weight:800;color:#d62828;text-align:center;white-space:nowrap;margin:6px 0 14px">會跑很久！請耐心等待</div><div style="text-align:center;margin-top:8px"><button class="go" id="pgo">前往</button> <button class="go" id="pno" style="background:#777">先不要</button></div>');
- $('#pgo').onclick=function(){try{window.location.href=PLAYCANVAS_URL}catch(e){window.open(PLAYCANVAS_URL,'_blank')}};$('#pno').onclick=closeModal}
+ $('#mx').style.display='none';$('#pgo').onclick=function(){try{window.location.href=PLAYCANVAS_URL}catch(e){window.open(PLAYCANVAS_URL,'_blank')}};$('#pno').onclick=closeModal}
 function openPhoto(id){const b=getB(id),ph=PHOTOS[id];focusId=id;let h=`<h3>${b.n}</h3>`;if(ph)h+=`<img src="${ph[0].s}" alt="${ph[0].c}"><div class="cap">${ph[0].c}</div>`;if(b.info)h+=`<div>${b.info}</div>`;openModal(h)}
 function openPuzzle(id){const b=getB(id),P=PUZZLES[id];focusId=id;let h=`<h3>${b.n}・解謎</h3>`;
  if(found[id])h+=`<p class="ok">已解開！取得碎片「${P.frag}」</p>`;else h+=`<p><b>謎題：</b>${P.q}</p><input id="ans" placeholder="輸入答案" autocomplete="off"> <button class="go" id="sub">送出</button><div class="hint" style="margin-top:6px">${P.hint}</div><div id="msg"></div>`;
